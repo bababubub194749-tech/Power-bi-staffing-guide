@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Actually Builds Your Power BI Reports? A Staffing Guide</title>
+<meta name="description" content="A plain guide to staffing Power BI and dashboard work — the three ways to get it done, what each one costs you, and the mistakes that quietly stall a build.">
+<style>
+  :root{
+    --primary:#16294f;      /* deep navy from headings */
+    --secondary:#2563a8;     /* mid blue from stat blocks */
+    --accent:#1fa46e;        /* brand green / cube + CTA */
+    --accent-dark:#178257;
+    --pop:#f2c811;           /* power bi yellow, used as a thin rule */
+    --bg:#ffffff;
+    --surface:#f5f7fb;
+    --line:#e3e8f0;
+    --text:#28313f;
+    --muted:#5d6675;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font);color:var(--text);background:var(--bg);
+    line-height:1.65;font-size:18px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+
+  /* top rule */
+  .topbar{height:5px;background:linear-gradient(90deg,var(--primary) 0 60%,var(--accent) 60% 85%,var(--pop) 85% 100%)}
+
+  /* hero */
+  header.hero{background:var(--surface);border-bottom:1px solid var(--line);padding:64px 0 56px}
+  .eyebrow{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--secondary);margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(30px,5vw,46px);line-height:1.12;color:var(--primary);
+    font-weight:800;letter-spacing:-.01em;max-width:14ch;
+  }
+  .hero p.lead{margin-top:20px;font-size:20px;color:var(--muted);max-width:60ch}
+
+  main{padding:56px 0}
+  section{margin-bottom:54px}
+  h2{
+    font-size:clamp(24px,3.4vw,32px);color:var(--primary);font-weight:800;
+    line-height:1.2;margin-bottom:16px;letter-spacing:-.01em;
+  }
+  h2 .tick{display:block;width:46px;height:4px;background:var(--accent);border-radius:2px;margin-bottom:14px}
+  p{margin-bottom:16px;color:var(--text)}
+  p strong{color:var(--primary)}
+  a{color:var(--secondary);text-decoration:none;border-bottom:2px solid rgba(37,99,168,.32)}
+  a:hover{border-bottom-color:var(--secondary)}
+
+  /* the three-options stack — deliberately not 3 identical cards */
+  .options{margin:8px 0 4px}
+  .opt{
+    background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--line);
+    border-radius:10px;padding:22px 24px;margin-bottom:16px;
+  }
+  .opt.a{border-left-color:var(--secondary)}
+  .opt.b{border-left-color:var(--pop)}
+  .opt.c{border-left-color:var(--accent)}
+  .opt h3{font-size:19px;color:var(--primary);margin-bottom:6px}
+  .opt p{margin:0;color:var(--muted);font-size:16.5px}
+  .opt p strong{color:var(--text)}
+
+  /* checklist */
+  ul.checks{list-style:none;margin:6px 0 0}
+  ul.checks li{position:relative;padding:0 0 18px 30px;color:var(--text)}
+  ul.checks li::before{
+    content:"";position:absolute;left:2px;top:9px;width:11px;height:11px;
+    border:2.5px solid var(--accent);border-radius:50%;
+  }
+  ul.checks li strong{color:var(--primary)}
+
+  /* faq */
+  details{border-top:1px solid var(--line);padding:18px 0}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{
+    cursor:pointer;font-weight:700;color:var(--primary);font-size:18px;
+    list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font-size:24px;font-weight:700;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:14px 0 0;color:var(--muted)}
+
+  /* cta band */
+  .cta{background:var(--primary);color:#fff;border-radius:14px;padding:40px 36px;margin-top:8px}
+  .cta h2{color:#fff}
+  .cta h2 .tick{background:var(--pop)}
+  .cta p{color:#cdd6e6;max-width:62ch}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--muted);font-size:14.5px}
+  footer p{color:var(--muted);font-size:14.5px;max-width:70ch}
+
+  @media (max-width:600px){
+    body{font-size:17px}
+    header.hero{padding:46px 0 40px}
+    main{padding:42px 0}
+    .cta{padding:30px 22px}
+  }
+</style>
+</head>
+<body>
+<div class="topbar" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Power BI &middot; field notes</span>
+    <h1>Who actually builds your Power BI reports?</h1>
+    <p class="lead">A plain guide to staffing dashboard work — the three ways to get it done, what each one costs you, and the mistakes that quietly stall a build.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="tick" aria-hidden="true"></span>The tool is rarely the problem</h2>
+    <p>Power BI isn't hard to start. You can have a workspace running in an afternoon and a first chart by lunch. The trouble shows up later — somewhere around the third data source, when the refresh keeps timing out and nobody can say why the numbers in two reports disagree.</p>
+    <p>That's a people gap, not a software gap. A report that pulls clean and refreshes on schedule rests on the model behind it, and the model rests on someone who's built a few before. Most teams learn this the slow way: a marketing dashboard ships, looks sharp in the demo, then breaks the first Monday someone renames a column upstream.</p>
+    <p>So the question worth asking early isn't <strong>which BI tool</strong>. It's who owns the data model and keeps it standing.</p>
+  </section>
+
+  <section>
+    <h2><span class="tick" aria-hidden="true"></span>Three ways to get the work done</h2>
+    <p>Roughly, you've got three options. And they fail in different ways.</p>
+
+    <div class="options">
+      <div class="opt a">
+        <h3>Hire someone full-time</h3>
+        <p>Makes sense if BI is core to how you run, day to day. But one internal hire is one point of failure — they take a week off, the Tuesday refresh dies, and nobody else knows the DAX. Finding a person who's strong on modeling <em>and</em> the visual layer <em>and</em> the source systems is also a long search.</p>
+      </div>
+      <div class="opt b">
+        <h3>Use a freelancer for one build</h3>
+        <p>Cheap up front, fine for a one-off report. The catch lands at handover: undocumented measures, a model only the freelancer understands, and no one to call when it cracks in month four.</p>
+      </div>
+      <div class="opt c">
+        <h3>Bring in a dedicated team</h3>
+        <p>When the work is ongoing — several dashboards, a warehouse feeding them, refreshes that have to be right — it usually pays to <a href="https://cobit-solutions.com/en/services/power-bi-developers-for-data-driven-solutions/">hire power bi developers</a> who work as a unit, with someone able to cover for someone else and the modeling done to a shared standard. You trade a little cost for the thing the other two lack: continuity.</p>
+      </div>
+    </div>
+
+    <p>None of these is right for everyone. A five-person shop with one sales report doesn't need a team. A manufacturer pulling 800&nbsp;GB a year out of an ERP very much does.</p>
+  </section>
+
+  <section>
+    <h2><span class="tick" aria-hidden="true"></span>What to check before you commit</h2>
+    <p>A few things separate people who'll leave you a working system from people who'll leave you a screenshot.</p>
+    <ul class="checks">
+      <li><strong>Ask to see a model, not just a dashboard.</strong> Anyone can make a pretty chart over a clean CSV. Ask how they'd handle a slow refresh on a 20-million-row fact table, or how they'd structure a star schema for a retail chain where stores, brands and managers each need their own view. The answer tells you more than a portfolio does.</li>
+      <li><strong>Check who documents.</strong> The measures, the refresh logic, the source mapping — if all of it lives in one head, you're renting, not owning.</li>
+      <li><strong>Watch how they talk about source systems.</strong> A good Power BI build is mostly the stuff nobody sees: the ETL, the warehouse, the joins. If a candidate only wants to talk about visuals, that's a flag.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="tick" aria-hidden="true"></span>Questions people actually ask</h2>
+    <details>
+      <summary>Can't we just train someone internally?</summary>
+      <p>You can, and for a small reporting need it's reasonable. The limit is time — learning to model well takes real projects, not a weekend course, and you'll be debugging in production while they learn.</p>
+    </details>
+    <details>
+      <summary>How long before we see a first dashboard?</summary>
+      <p>A focused build often produces something usable inside a few weeks. The honest part: the first version is rarely the last, because the questions change the moment people can finally see their own data.</p>
+    </details>
+    <details>
+      <summary>Power BI, or something else?</summary>
+      <p>For most mid-sized companies already on Microsoft, Power BI is the path of least friction. The choice of tool matters far less than who builds on it.</p>
+    </details>
+  </section>
+
+  <section class="cta">
+    <h2><span class="tick" aria-hidden="true"></span>Before you pick a tool, pick the questions</h2>
+    <p>Write down the three things you most need answered every Monday morning — then work backwards to the data that answers them. It's a duller exercise than choosing software, and it saves more projects than any feature comparison ever has.</p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>An independent set of field notes on Power BI staffing and dashboard delivery. Not affiliated with any vendor mentioned; links point to resources we found worth reading. Written for people deciding how to build, not whether to.</p>
+</footer>
+
+</body>
+</html>
